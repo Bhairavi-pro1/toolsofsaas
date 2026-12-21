@@ -56,7 +56,7 @@ export default defineType({
           const docType = context.document?._type || 'upcomingTool';
 
           const duplicates = await client.fetch(
-            `*[_type == $docType && !(_id in [$id, "drafts." + $id]) && order == $value]{ title, order }`,
+            `*[_type == $docType && !(_id in [$id, "drafts." + $id]) && !(_id in path("drafts.**")) && !(_id in path("versions.**")) && order == $value]{ title, order }`,
             { docType, id, value }
           );
 

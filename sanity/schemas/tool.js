@@ -1,5 +1,11 @@
 import { defineField, defineType } from 'sanity';
 import { OrderInput } from '../components/OrderInput';
+import { BadgeInput } from '../components/BadgeInput';
+import { PlatformInput } from '../components/PlatformInput';
+import { CategoryInput } from '../components/CategoryInput';
+import { SubCategoryInput } from '../components/SubCategoryInput';
+import { StatusInput } from '../components/StatusInput';
+import { AccountRequirementInput } from '../components/AccountRequirementInput';
 
 export default defineType({
   name: 'tool',
@@ -37,14 +43,32 @@ export default defineType({
       name: 'badge',
       title: 'Badge',
       type: 'string',
-      description: 'Badge text, e.g. "Free", "Pro", "New"',
+      description: 'Search and select an existing badge from the dropdown, or type a new label to create & save it.',
       initialValue: 'Free',
+      components: {
+        input: BadgeInput,
+      },
+      validation: (Rule) => Rule.max(32),
     }),
     defineField({
       name: 'tag',
-      title: 'Tag',
+      title: 'Main Category',
       type: 'string',
-      description: 'Category tag, e.g. "#SocialMedia", "#Productivity"',
+      description: 'Search and select the primary category from Categories, or type a new one to create & save it (e.g. "#Productivity", "#Programming").',
+      components: {
+        input: CategoryInput,
+      },
+      validation: (Rule) => Rule.max(48),
+    }),
+    defineField({
+      name: 'subCategories',
+      title: 'Sub Category',
+      type: 'array',
+      of: [{ type: 'string' }],
+      description: 'Select one or more additional categories from Categories, or type a new one to create & save it.',
+      components: {
+        input: SubCategoryInput,
+      },
     }),
     defineField({
       name: 'href',
@@ -76,7 +100,11 @@ export default defineType({
       name: 'pricing',
       title: 'Pricing Type',
       type: 'string',
-      description: 'e.g. "Free", "Freemium", "Paid", "Free Trial"',
+      description: 'Search and select from shared Tool Badge documents, or type a new label to create & save it (e.g. "Free", "Freemium", "Paid", "Free Trial").',
+      components: {
+        input: BadgeInput,
+      },
+      validation: (Rule) => Rule.max(32),
     }),
     defineField({
       name: 'features',
@@ -88,23 +116,24 @@ export default defineType({
     defineField({
       name: 'platform',
       title: 'Platform Type',
-      type: 'string',
-      initialValue: 'Web Application',
-      description: 'e.g. "Web Application", "Chrome Extension", "Cloud SaaS"',
-    }),
-    defineField({
-      name: 'accessType',
-      title: 'Access Type',
-      type: 'string',
-      initialValue: 'Direct Web App (No Download)',
-      description: 'e.g. "Direct Web App (No Download)", "Instant Web Access", "Cloud-Based"',
+      type: 'array',
+      of: [{ type: 'string' }],
+      initialValue: ['Web Application'],
+      description: 'Search and select one or more options from Platform Type documents, or type a new label to create & save it (e.g. "Web Application", "Desktop App", "Mobile App", "Chrome Extension").',
+      components: {
+        input: PlatformInput,
+      },
     }),
     defineField({
       name: 'accountRequirement',
       title: 'Account / Login Requirement',
       type: 'string',
       initialValue: 'Instant Access / No Login',
-      description: 'e.g. "Instant Access / No Login", "Free Sign-up Required", "No Credit Card Needed"',
+      description: 'Search and select from Account Requirement documents, or type a new one to create & save it (e.g. "Instant Access / No Login", "Free Sign-up Required", "No Credit Card Needed").',
+      components: {
+        input: AccountRequirementInput,
+      },
+      validation: (Rule) => Rule.max(64),
     }),
     defineField({
       name: 'officialDomain',
@@ -113,11 +142,15 @@ export default defineType({
       description: 'Optional custom domain display (e.g. "errorfixer.toolsofsaas.com"). If empty, extracted automatically from URL.',
     }),
     defineField({
-      name: 'verificationStatus',
-      title: 'Verification Status',
+      name: 'status',
+      title: 'Status',
       type: 'string',
-      initialValue: '✓ Curated & Safe',
-      description: 'e.g. "✓ Curated & Safe", "Verified Partner", "Community Tested"',
+      initialValue: 'Live & Active',
+      description: 'Search and select from Status documents, or type a new one to create & save it (e.g. "Live & Active", "In Development", "Beta", "Maintenance").',
+      components: {
+        input: StatusInput,
+      },
+      validation: (Rule) => Rule.max(48),
     }),
     defineField({
       name: 'body',
@@ -143,6 +176,37 @@ export default defineType({
       description: 'Rich-text overview with headings, paragraphs, bullet points, formatting, and screenshots.',
     }),
     defineField({
+      name: 'faqs',
+      title: 'FAQs (Question & Answer)',
+      type: 'array',
+      description: 'Optional frequently asked questions shown on the tool page and added to FAQPage schema for SEO.',
+      of: [
+        {
+          type: 'object',
+          name: 'faqItem',
+          title: 'FAQ Item',
+          fields: [
+            defineField({
+              name: 'question',
+              title: 'Question',
+              type: 'string',
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: 'answer',
+              title: 'Answer',
+              type: 'text',
+              rows: 3,
+              validation: (Rule) => Rule.required(),
+            }),
+          ],
+          preview: {
+            select: { title: 'question', subtitle: 'answer' },
+          },
+        },
+      ],
+    }),
+    defineField({
       name: 'order',
       title: 'Display Order',
       type: 'number',
@@ -159,7 +223,7 @@ export default defineType({
           const docType = context.document?._type || 'tool';
 
           const duplicates = await client.fetch(
-            `*[_type == $docType && !(_id in [$id, "drafts." + $id]) && order == $value]{ title, order }`,
+            `*[_type == $docType && !(_id in [$id, "drafts." + $id]) && !(_id in path("drafts.**")) && !(_id in path("versions.**")) && order == $value]{ title, order }`,
             { docType, id, value }
           );
 

@@ -17,14 +17,26 @@ export function OrderInput(props) {
       setLoading(true);
       const cleanId = (docId || '').replace(/^drafts\./, '');
       
-      const query = `*[_type == $docType && !(_id in [$cleanId, "drafts." + $cleanId]) && defined(order)]{
+      const query = `*[_type == $docType && !(_id in [$cleanId, "drafts." + $cleanId]) && !(_id in path("versions.**")) && defined(order)]{
         _id,
         title,
         order
       } | order(order asc)`;
 
       const results = await client.fetch(query, { docType, cleanId });
-      setExistingItems(results || []);
+
+      // Deduplicate published + draft pairs by base ID (prefer draft over published)
+      const byBaseId = new Map();
+      for (const item of results || []) {
+        const isDraft = item._id.startsWith('drafts.');
+        const baseId = item._id.replace(/^drafts\./, '');
+        if (!byBaseId.has(baseId) || isDraft) {
+          byBaseId.set(baseId, { ...item, _id: baseId });
+        }
+      }
+
+      const deduped = Array.from(byBaseId.values()).sort((a, b) => a.order - b.order);
+      setExistingItems(deduped);
     } catch (err) {
       console.error('Error fetching order numbers in Sanity Studio:', err);
     } finally {

@@ -36,12 +36,15 @@ export const TOOL_BY_SLUG_QUERY = `*[_type in ["tool", "upcomingTool"] && slug.c
   body,
   longDescription,
   features,
+  faqs[]{
+    question,
+    answer
+  },
   pricing,
   platform,
-  accessType,
   accountRequirement,
   officialDomain,
-  verificationStatus,
+  status,
   iconImage,
   badge,
   tag,

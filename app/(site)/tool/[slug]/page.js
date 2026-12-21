@@ -180,7 +180,15 @@ export default async function ToolDetailPage({ params }) {
     // Fallback if image builder fails
   }
 
-  // Comprehensive Structured Schema (SoftwareApplication + WebApplication + Breadcrumbs)
+  const platformDisplay = Array.isArray(tool.platform)
+    ? tool.platform.filter(Boolean).join(', ')
+    : tool.platform || '';
+
+  // Comprehensive Structured Schema (SoftwareApplication + WebApplication + Breadcrumbs + optional FAQPage)
+  const validFaqs = Array.isArray(tool.faqs)
+    ? tool.faqs.filter((f) => f?.question?.trim() && f?.answer?.trim())
+    : [];
+
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -191,7 +199,7 @@ export default async function ToolDetailPage({ params }) {
         description: tool.description || tool.longDescription || `Free client-side ${tool.title} browser utility.`,
         url: `${siteUrl}/tool/${slug}`,
         applicationCategory: tool.tag ? tool.tag.replace(/^#/, '') : 'UtilitiesApplication',
-        operatingSystem: 'All / Web Browser',
+        operatingSystem: platformDisplay || 'All / Web Browser',
         browserRequirements: 'Requires JavaScript and HTML5 support in modern web browsers.',
         ...(imageUrl ? { image: imageUrl, screenshot: imageUrl } : {}),
         ...(tool.features && tool.features.length > 0 ? { featureList: tool.features.join(', ') } : {}),
@@ -231,6 +239,22 @@ export default async function ToolDetailPage({ params }) {
           },
         ],
       },
+      ...(validFaqs.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              '@id': `${siteUrl}/tool/${slug}#faq`,
+              mainEntity: validFaqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question.trim(),
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.answer.trim(),
+                },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 
@@ -379,6 +403,30 @@ export default async function ToolDetailPage({ params }) {
               </section>
             )}
 
+            {/* FAQs (if provided) */}
+            {validFaqs.length > 0 && (
+              <section className="tool-detail-section" id="faqs">
+                <h2 className="tool-section-heading">Frequently Asked Questions</h2>
+                <div className="seo-faq-list">
+                  {validFaqs.map((faq, idx) => (
+                    <details key={idx} className="seo-faq-item">
+                      <summary className="seo-faq-question">
+                        <span>{faq.question}</span>
+                        <span className="seo-faq-icon" aria-hidden="true">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                            <polyline points="6 9 12 15 18 9" />
+                          </svg>
+                        </span>
+                      </summary>
+                      <div className="seo-faq-answer">
+                        <div className="seo-faq-answer-inner">{faq.answer}</div>
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
+
           </div>
 
           {/* Right Column: Specifications & Quick Info Card */}
@@ -405,12 +453,7 @@ export default async function ToolDetailPage({ params }) {
 
               <div className="tool-spec-item">
                 <span className="tool-spec-label">Platform</span>
-                <span className="tool-spec-value">{tool.platform || 'Web Application'}</span>
-              </div>
-
-              <div className="tool-spec-item">
-                <span className="tool-spec-label">Access Type</span>
-                <span className="tool-spec-value">{tool.accessType || 'Direct Web App (No Download)'}</span>
+                <span className="tool-spec-value">{platformDisplay || 'Web Application'}</span>
               </div>
 
               <div className="tool-spec-item">
@@ -430,14 +473,7 @@ export default async function ToolDetailPage({ params }) {
               <div className="tool-spec-item">
                 <span className="tool-spec-label">Status</span>
                 <span className="tool-spec-value status-active">
-                  {isUpcoming ? 'In Development' : 'Live & Active'}
-                </span>
-              </div>
-
-              <div className="tool-spec-item">
-                <span className="tool-spec-label">Verification</span>
-                <span className="tool-spec-value status-active">
-                  {tool.verificationStatus || '✓ Curated & Safe'}
+                  {tool.status || (isUpcoming ? 'In Development' : 'Live & Active')}
                 </span>
               </div>
             </div>
