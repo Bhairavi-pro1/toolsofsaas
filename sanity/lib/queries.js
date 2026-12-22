@@ -7,11 +7,14 @@ export const TOOLS_QUERY = `*[_type == "tool"] | order(order asc) {
   iconImage,
   badge,
   tag,
+  subCategories,
   href,
   author,
   authorAvatar,
   subtitle,
   pricing,
+  platform,
+  accountRequirement,
   order
 }`;
 
@@ -48,6 +51,7 @@ export const TOOL_BY_SLUG_QUERY = `*[_type in ["tool", "upcomingTool"] && slug.c
   iconImage,
   badge,
   tag,
+  subCategories,
   href,
   author,
   authorAvatar,
@@ -65,6 +69,7 @@ export const RELATED_TOOLS_QUERY = `*[_type == "tool" && slug.current != $slug] 
   iconImage,
   badge,
   tag,
+  subCategories,
   href,
   author,
   authorAvatar,

@@ -116,6 +116,7 @@ export default async function ToolsDirectoryPage() {
           </>
         }
         subtitle="High-performance, privacy-first browser utilities designed to solve everyday tasks. All tools execute locally in your browser with zero logins and zero data retention."
+        showCategoryFilter
       />
 
       {/* Directory Value Proposition & Trust Signals */}
