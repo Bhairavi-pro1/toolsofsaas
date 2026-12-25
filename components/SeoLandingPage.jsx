@@ -701,12 +701,12 @@ export default function SeoLandingPage({ data, sanityTools = [] }) {
             <section id="related-resources" className="seo-section seo-explore-section">
               <div className="seo-explore-tools-header">
                 <div className="seo-explore-title-wrap">
-                  <span className="seo-explore-pill">ToolsOfSaaS Ecosystem</span>
+                  <span className="seo-explore-pill">ToolsOfSaaS Directory</span>
                   <h2 className="seo-section-title" style={{ margin: '6px 0 6px 0', borderBottom: 'none', paddingBottom: 0 }}>
-                    Explore More Free Tools & Utilities
+                    Explore More Web Tools &amp; SaaS
                   </h2>
                   <p className="seo-explore-desc">
-                    Discover hand-picked, 100% free client-side browser utilities, team planners, and web diagnostics.
+                    Discover built-in browser utilities, open-source web apps, and curated SaaS tools across productivity, dev, and marketing.
                   </p>
                 </div>
                 <Link href="/tools/" className="seo-explore-view-all-btn">

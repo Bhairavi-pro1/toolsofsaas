@@ -431,8 +431,8 @@ export const amazonAffiliateSeoData = {
   relatedTools: [
     { name: "Random Team Generator", url: "/tools/random-team-generator/", anchorText: "Random Team Generator & Multiday Planner" },
     { name: "Fair Chore Assigner", url: "/tools/chore-assigner/", anchorText: "Fair Chore Assigner & Cleanup Rotator" },
-    { name: "AI Color Palette Generator", url: "/tool/color-palette-gen/", anchorText: "AI Color Palette Generator" },
-    { name: "All Free Web Utilities", url: "/tools/", anchorText: "Browse All Free Tools" }
+    { name: "Squoosh Image Compressor", url: "/tool/squoosh-image-compressor/", anchorText: "Squoosh Free Image Compressor" },
+    { name: "All Tools Directory", url: "/tools/", anchorText: "Browse All Tools" }
   ],
 
   cta: {

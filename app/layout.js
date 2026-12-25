@@ -23,20 +23,20 @@ const siteUrl =
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'ToolsOfSaaS - Free Browser Utilities & Client-Side Web Tools',
+    default: 'ToolsOfSaaS – Curated Web Tools, Browser Utilities & SaaS Directory',
     template: '%s | ToolsOfSaaS',
   },
   description:
-    'Hand-picked suite of fast, 100% free web utilities and browser tools. Zero signups, zero server data storage, and instant client-side execution.',
+    'Discover free browser utilities, open-source web apps, and vetted SaaS & AI tools. Compare features, pricing models, platforms, and login requirements in one clean directory.',
   authors: [{ name: 'ToolsOfSaaS Team' }],
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: siteUrl,
+    url: `${siteUrl}/`,
     siteName: 'ToolsOfSaaS',
-    title: 'ToolsOfSaaS - Free Browser Utilities & Client-Side Web Tools',
+    title: 'ToolsOfSaaS – Curated Web Tools, Browser Utilities & SaaS Directory',
     description:
-      'Hand-picked suite of fast, 100% free web utilities and browser tools. Zero signups, zero server data storage, and instant client-side execution.',
+      'Discover free browser utilities, open-source web apps, and vetted SaaS & AI tools with clear pricing, platform, and login details.',
     images: [
       {
         url: '/logo.png',
@@ -63,9 +63,9 @@ export const metadata = {
   },
   twitter: {
     card: 'summary',
-    title: 'ToolsOfSaaS - Free Browser Utilities & Client-Side Web Tools',
+    title: 'ToolsOfSaaS – Curated Web Tools, Browser Utilities & SaaS Directory',
     description:
-      'Hand-picked suite of fast, 100% free web utilities and browser tools. Zero signups, zero server data storage, and instant client-side execution.',
+      'Discover free browser utilities, open-source web apps, and vetted SaaS & AI tools with clear pricing, platform, and login details.',
     images: ['/logo.png'],
   },
   icons: {
@@ -73,7 +73,7 @@ export const metadata = {
     apple: '/favicon.png',
   },
   alternates: {
-    canonical: siteUrl,
+    canonical: `${siteUrl}/`,
   },
 };
 
@@ -101,17 +101,12 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               '@context': 'https://schema.org',
-              '@type': 'WebApplication',
+              '@type': 'Organization',
               name: 'ToolsOfSaaS',
               description:
-                'Hand-picked suite of free, privacy-first web utilities and instant browser micro-tools.',
-              url: siteUrl,
-              applicationCategory: 'BusinessApplication',
-              operatingSystem: 'Web',
-              author: {
-                '@type': 'Organization',
-                name: 'ToolsOfSaaS',
-              },
+                'Independent curated directory of free browser utilities, open-source web apps, and vetted SaaS and AI tools.',
+              url: `${siteUrl}/`,
+              logo: `${siteUrl}/favicon.png`,
             }),
           }}
         />

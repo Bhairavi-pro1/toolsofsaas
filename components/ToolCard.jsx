@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export default function ToolCard({ tool, isUpcoming = false }) {
   const slug = typeof tool.slug === 'string' ? tool.slug : tool.slug?.current;
-  const detailUrl = slug ? `/tool/${slug}` : (tool.href || '#');
+  const detailUrl = slug ? `/tool/${slug}/` : (tool.href || '#');
 
   // Subtitle / handle fallback
   const authorHandle = tool.author ? tool.author.toLowerCase().replace(/[^a-z0-9]/g, '') : null;

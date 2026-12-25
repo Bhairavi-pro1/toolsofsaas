@@ -9,16 +9,16 @@ export const revalidate = 86400; // 24-hour cache
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://toolsofsaas.com';
 
 export const metadata = {
-  title: 'All Free Web Utilities & Browser Micro-Tools Directory | ToolsOfSaaS',
+  title: 'Web Tools, Browser Utilities & SaaS Directory | ToolsOfSaaS',
   description:
-    'Browse our comprehensive catalog of 100% free web utilities, team rotators, affiliate calculators, and productivity tools. Instant client-side execution with complete privacy.',
+    'Browse and filter free browser utilities, open-source web apps, and vetted SaaS & AI tools by category, pricing, platform, and login requirement.',
   alternates: {
     canonical: `${siteUrl}/tools/`,
   },
   openGraph: {
-    title: 'Free Web Utilities & Browser Tools Directory | ToolsOfSaaS',
+    title: 'Web Tools, Browser Utilities & SaaS Directory | ToolsOfSaaS',
     description:
-      'Browse our comprehensive catalog of 100% free web utilities, team rotators, affiliate calculators, and productivity tools.',
+      'Browse and filter free browser utilities, open-source web apps, and vetted SaaS & AI tools by category, pricing, platform, and login requirement.',
     url: `${siteUrl}/tools/`,
     type: 'website',
     images: [
@@ -26,15 +26,15 @@ export const metadata = {
         url: `${siteUrl}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: 'ToolsOfSaaS Free Web Tools Directory',
+        alt: 'ToolsOfSaaS Web Tools & SaaS Directory',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Web Utilities & Browser Tools Directory | ToolsOfSaaS',
+    title: 'Web Tools, Browser Utilities & SaaS Directory | ToolsOfSaaS',
     description:
-      'Browse our comprehensive catalog of 100% free web utilities, team rotators, affiliate calculators, and productivity tools.',
+      'Browse and filter free browser utilities, open-source web apps, and vetted SaaS & AI tools by category, pricing, platform, and login requirement.',
   },
 };
 
@@ -73,9 +73,9 @@ export default async function ToolsDirectoryPage() {
       {
         '@type': 'CollectionPage',
         '@id': `${siteUrl}/tools/#webpage`,
-        name: 'ToolsOfSaaS Web Utilities & Tools Directory',
+        name: 'ToolsOfSaaS Web Tools & SaaS Directory',
         description:
-          'Comprehensive directory of 100% free, client-side web tools, calculators, and team generators.',
+          'Curated directory of free browser utilities, open-source web apps, and vetted SaaS and AI tools.',
         url: `${siteUrl}/tools/`,
       },
       {
@@ -112,33 +112,33 @@ export default async function ToolsDirectoryPage() {
         badge="Tools Directory"
         title={
           <>
-            Explore Our Suite of <span style={{ color: 'var(--primary)' }}>Free Web Tools</span>
+            Explore Our Curated <span style={{ color: 'var(--primary)' }}>Web Tools &amp; SaaS</span>
           </>
         }
-        subtitle="High-performance, privacy-first browser utilities designed to solve everyday tasks. All tools execute locally in your browser with zero logins and zero data retention."
+        subtitle="Filter free browser utilities, open-source web apps, and vetted SaaS & AI tools by category, pricing model, platform, and login requirement."
         showCategoryFilter
       />
 
       {/* Directory Value Proposition & Trust Signals */}
       <section className="seo-section" style={{ marginTop: '70px' }}>
-        <h2 className="seo-section-title">Why Choose ToolsOfSaaS Utilities?</h2>
+        <h2 className="seo-section-title">Why Browse ToolsOfSaaS?</h2>
         <div className="seo-features-grid" style={{ marginTop: '24px' }}>
           <div className="seo-feature-card">
-            <h3 className="seo-feature-title">🔒 100% Client-Side Privacy</h3>
+            <h3 className="seo-feature-title">🔒 Clear Privacy Distinctions</h3>
             <p className="seo-feature-desc">
-              Your inputs, names, prices, and duty lists never leave your device. All algorithms execute directly in your web browser.
+              Built-in browser utilities run locally on your device, while external cloud SaaS and AI listings link directly to official providers under their own privacy policies.
             </p>
           </div>
           <div className="seo-feature-card">
-            <h3 className="seo-feature-title">⚡ Instant Execution</h3>
+            <h3 className="seo-feature-title">🏷️ Transparent Pricing & Specs</h3>
             <p className="seo-feature-desc">
-              No registration forms, no subscription tiers, and no countdown timers. Paste your data and get immediate results.
+              Quickly spot Free, Freemium, and Paid models alongside platform support and account requirements before visiting any tool.
             </p>
           </div>
           <div className="seo-feature-card">
-            <h3 className="seo-feature-title">📱 Responsive & Cross-Platform</h3>
+            <h3 className="seo-feature-title">📱 Fast & Responsive Discovery</h3>
             <p className="seo-feature-desc">
-              Optimized for phones, tablets, laptops, and desktop workstations with automatic dark and light theme switching.
+              Search and filter across categories on phone, tablet, or desktop with adaptive dark and light themes.
             </p>
           </div>
         </div>

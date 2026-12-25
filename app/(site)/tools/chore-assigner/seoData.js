@@ -503,8 +503,8 @@ export const choreAssignerSeoData = {
   relatedTools: [
     { name: "Random Team Generator", url: "/tools/random-team-generator/", anchorText: "Random Team Generator & Multiday Planner" },
     { name: "Amazon Affiliate Commission Calculator", url: "/tools/amazon-affiliate-commission-calculator/", anchorText: "Amazon Commission Calculator" },
-    { name: "AI Color Palette Generator", url: "/tool/color-palette-gen/", anchorText: "AI Color Palette Generator" },
-    { name: "All Free Web Utilities", url: "/tools/", anchorText: "Browse All Free Tools" }
+    { name: "draw.io Diagram Tool", url: "/tool/draw-io-diagrams-net/", anchorText: "draw.io Free Flowchart & Diagram Tool" },
+    { name: "All Tools Directory", url: "/tools/", anchorText: "Browse All Tools" }
   ],
 
   cta: {

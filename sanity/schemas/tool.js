@@ -78,6 +78,13 @@ export default defineType({
       description: 'Link to the tool. Can be external (e.g., https://example.com) or internal (e.g., /tools/random-team-generator)',
     }),
     defineField({
+      name: 'isAffiliate',
+      title: 'Affiliate Link?',
+      type: 'boolean',
+      initialValue: false,
+      description: 'Turn ON if the URL is an affiliate/referral link. Automatically adds rel="sponsored noopener noreferrer" and shows a disclosure note on the tool page.',
+    }),
+    defineField({
       name: 'author',
       title: 'Author / Provider Name',
       type: 'string',

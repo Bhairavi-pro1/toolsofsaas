@@ -47,7 +47,7 @@ export async function generateMetadata({ params }) {
       title: postTitle,
       description: postDesc,
       type: 'article',
-      url: `${siteUrl}/blog/${slug}`,
+      url: `${siteUrl}/blog/${slug}/`,
       publishedTime: post.publishedAt,
       images: [
         {
@@ -65,7 +65,7 @@ export async function generateMetadata({ params }) {
       images: [imageUrl],
     },
     alternates: {
-      canonical: `/blog/${slug}`,
+      canonical: `/blog/${slug}/`,
     },
   };
 }
@@ -246,7 +246,7 @@ export default async function BlogPostPage({ params }) {
             The blog post you are looking for does not exist or has been removed.
           </p>
           <Link
-            href="/blog"
+            href="/blog/"
             className="visit-btn"
             style={{ display: 'inline-block', marginTop: '20px' }}
           >
@@ -280,17 +280,17 @@ export default async function BlogPostPage({ params }) {
     '@graph': [
       {
         '@type': 'BlogPosting',
-        '@id': `${siteUrl}/blog/${slug}#article`,
+        '@id': `${siteUrl}/blog/${slug}/#article`,
         headline: post.title,
         description: post.description || post.title,
         datePublished: post.publishedAt || new Date().toISOString(),
         dateModified: post.publishedAt || new Date().toISOString(),
-        url: `${siteUrl}/blog/${slug}`,
+        url: `${siteUrl}/blog/${slug}/`,
         ...(post.mainImage ? { image: urlFor(post.mainImage).width(1200).height(630).url() } : {}),
         publisher: {
           '@type': 'Organization',
           name: 'ToolsOfSaaS',
-          url: siteUrl,
+          url: `${siteUrl}/`,
           logo: {
             '@type': 'ImageObject',
             url: `${siteUrl}/logo.png`,
@@ -298,30 +298,30 @@ export default async function BlogPostPage({ params }) {
         },
         mainEntityOfPage: {
           '@type': 'WebPage',
-          '@id': `${siteUrl}/blog/${slug}`,
+          '@id': `${siteUrl}/blog/${slug}/`,
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `${siteUrl}/blog/${slug}#breadcrumb`,
+        '@id': `${siteUrl}/blog/${slug}/#breadcrumb`,
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: siteUrl,
+            item: `${siteUrl}/`,
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Blog',
-            item: `${siteUrl}/blog`,
+            item: `${siteUrl}/blog/`,
           },
           {
             '@type': 'ListItem',
             position: 3,
             name: post.title,
-            item: `${siteUrl}/blog/${slug}`,
+            item: `${siteUrl}/blog/${slug}/`,
           },
         ],
       },
@@ -338,7 +338,7 @@ export default async function BlogPostPage({ params }) {
       <AdBanner position="header" />
 
       <div className="post-page">
-        <Link href="/blog" className="back-btn">
+        <Link href="/blog/" className="back-btn">
           <svg
             width="20"
             height="20"

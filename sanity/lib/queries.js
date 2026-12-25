@@ -9,6 +9,7 @@ export const TOOLS_QUERY = `*[_type == "tool"] | order(order asc) {
   tag,
   subCategories,
   href,
+  isAffiliate,
   author,
   authorAvatar,
   subtitle,
@@ -53,6 +54,7 @@ export const TOOL_BY_SLUG_QUERY = `*[_type in ["tool", "upcomingTool"] && slug.c
   tag,
   subCategories,
   href,
+  isAffiliate,
   author,
   authorAvatar,
   subtitle,
@@ -71,6 +73,7 @@ export const RELATED_TOOLS_QUERY = `*[_type == "tool" && slug.current != $slug] 
   tag,
   subCategories,
   href,
+  isAffiliate,
   author,
   authorAvatar,
   subtitle,
@@ -80,8 +83,8 @@ export const RELATED_TOOLS_QUERY = `*[_type == "tool" && slug.current != $slug] 
 // Fetch all tool slugs for sitemap and static generation
 export const ALL_TOOL_SLUGS_QUERY = `*[_type in ["tool", "upcomingTool"] && defined(slug.current)][].slug.current`;
 
-// Fetch all tool entries with slugs and timestamps for dynamic sitemap
-export const TOOLS_SITEMAP_QUERY = `*[_type in ["tool", "upcomingTool"] && defined(slug.current)] {
+// Fetch published live tool entries with slugs and timestamps for dynamic sitemap
+export const TOOLS_SITEMAP_QUERY = `*[_type == "tool" && !(_id in path("drafts.**")) && defined(slug.current)] {
   "slug": slug.current,
   _updatedAt,
   _createdAt

@@ -18,17 +18,18 @@ export default function Footer() {
             <span className="footer-logo-text">ToolsOfSaaS</span>
           </Link>
           <p className="footer-tagline">
-            The ultimate directory for web-based tools and browser utilities. Supercharge your productivity with our curated collection.
+            An independent directory of built-in browser utilities, open-source web apps, and curated SaaS &amp; AI tools.
           </p>
         </div>
 
         <div className="footer-col footer-col-links">
-          <h4 className="footer-heading">Free Utilities</h4>
+          <h4 className="footer-heading">Popular Tools</h4>
           <div className="footer-links-grid">
             <Link href="/tools/random-team-generator/" className="footer-link">Random Team Generator</Link>
             <Link href="/tools/chore-assigner/" className="footer-link">Fair Chore Assigner</Link>
             <Link href="/tools/amazon-affiliate-commission-calculator/" className="footer-link">Amazon Commission Calculator</Link>
-            <Link href="/tool/color-palette-gen/" className="footer-link">Color Palette Generator</Link>
+            <Link href="/tool/draw-io-diagrams-net/" className="footer-link">draw.io Diagram Tool</Link>
+            <Link href="/tool/squoosh-image-compressor/" className="footer-link">Squoosh Image Compressor</Link>
             <Link href="/tools/" className="footer-link">Browse All Tools →</Link>
           </div>
         </div>
@@ -40,7 +41,7 @@ export default function Footer() {
             <Link href="/privacy/" className="footer-link">Privacy Policy</Link>
             <Link href="/contact/" className="footer-link">Contact Us</Link>
             <Link href="/terms/" className="footer-link">Terms of Service</Link>
-            <Link href="/blog/" className="footer-link">Blog & Guides</Link>
+            <Link href="/blog/" className="footer-link">Blog &amp; Guides</Link>
             <Link href="/affiliate-disclosure/" className="footer-link">Affiliate Disclosure</Link>
           </div>
         </div> 

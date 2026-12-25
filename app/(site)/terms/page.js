@@ -1,18 +1,20 @@
+import Link from 'next/link';
 import PageWrapper from '@/components/PageWrapper';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://toolsofsaas.com';
 
 export const metadata = {
-  title: 'Terms of Service – User Guidelines & Directory Rules',
+  title: 'Terms of Service – Directory Guidelines & Disclaimers',
   description:
-    'Read the Terms of Service for ToolsOfSaaS. Understand our guidelines, user responsibilities, and the rules of using our curated directory of SaaS and web tools.',
+    'Read the Terms of Service for ToolsOfSaaS covering site usage, third-party tool listings, trademarks, pricing accuracy, and affiliate disclosures.',
   alternates: {
-    canonical: '/terms',
+    canonical: `${siteUrl}/terms/`,
   },
   openGraph: {
     title: 'Terms of Service – ToolsOfSaaS',
-    description: 'Guidelines and rules for using ToolsOfSaaS directory.',
-    url: `${siteUrl}/terms`,
+    description:
+      'Guidelines, disclaimers, and third-party listing terms for the ToolsOfSaaS directory.',
+    url: `${siteUrl}/terms/`,
     type: 'website',
     images: [
       {
@@ -26,7 +28,8 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Terms of Service – ToolsOfSaaS',
-    description: 'Guidelines and rules for using ToolsOfSaaS directory.',
+    description:
+      'Guidelines, disclaimers, and third-party listing terms for the ToolsOfSaaS directory.',
     images: [`${siteUrl}/og-image.png`],
   },
 };
@@ -36,32 +39,32 @@ const termsSchema = {
   '@graph': [
     {
       '@type': 'WebPage',
-      '@id': `${siteUrl}/terms#webpage`,
-      url: `${siteUrl}/terms`,
+      '@id': `${siteUrl}/terms/#webpage`,
+      url: `${siteUrl}/terms/`,
       name: 'Terms of Service – ToolsOfSaaS',
-      description: 'Terms and conditions for ToolsOfSaaS web platform.',
+      description: 'Terms and conditions for using ToolsOfSaaS.',
       isPartOf: {
         '@type': 'WebSite',
         '@id': `${siteUrl}/#website`,
-        url: siteUrl,
+        url: `${siteUrl}/`,
         name: 'ToolsOfSaaS',
       },
     },
     {
       '@type': 'BreadcrumbList',
-      '@id': `${siteUrl}/terms#breadcrumb`,
+      '@id': `${siteUrl}/terms/#breadcrumb`,
       itemListElement: [
         {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: siteUrl,
+          item: `${siteUrl}/`,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Terms of Service',
-          item: `${siteUrl}/terms`,
+          item: `${siteUrl}/terms/`,
         },
       ],
     },
@@ -77,40 +80,50 @@ export default function TermsPage() {
       />
       <div className="container content-page">
         <h1>Terms of Service</h1>
-        <p style={{ textAlign: 'center' }}>Last Updated: March 4, 2026</p>
+        <p style={{ textAlign: 'center' }}>Last Updated: December 25, 2026</p>
 
         <section>
           <h2>1. Agreement to Terms</h2>
           <p>
-            By accessing ToolsOfSaaS, you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any of these terms, you are prohibited from using or accessing this site.
+            By accessing ToolsOfSaaS, you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any of these terms, please discontinue use of the site.
           </p>
         </section>
 
         <section>
-          <h2>2. Use License</h2>
+          <h2>2. Directory Content &amp; Built-In Utilities</h2>
           <p>
-            Permission is granted to temporarily use the information on ToolsOfSaaS for personal, non-commercial transitory viewing only.
+            ToolsOfSaaS provides built-in browser utilities alongside an independent directory of external web apps, open-source projects, and SaaS/AI services. You may browse the directory and use built-in tools for lawful personal or business purposes. You may not scrape, mirror, or redistribute original site content without permission.
           </p>
         </section>
 
         <section>
-          <h2>3. Disclaimer</h2>
+          <h2>3. Third-Party Links, Trademarks &amp; Affiliation</h2>
           <p>
-            The materials on ToolsOfSaaS are provided on an &apos;as is&apos; basis. ToolsOfSaaS makes no warranties, expressed or implied, and hereby disclaims all other warranties including, without limitation, implied warranties of merchantability or fitness for a particular purpose.
+            External listings link directly to third-party websites operated independently of ToolsOfSaaS. All product names, logos, and trademarks mentioned on the site belong to their respective owners and are used solely for identification and informational reference. Inclusion in ToolsOfSaaS does not imply endorsement, partnership, or sponsorship by any listed provider.
           </p>
         </section>
 
         <section>
-          <h2>4. Accuracy of Materials</h2>
+          <h2>4. Accuracy of Pricing, Plans &amp; Features</h2>
           <p>
-            The materials appearing on ToolsOfSaaS could include technical, typographical, or photographic errors. ToolsOfSaaS does not warrant that any of the materials on its website are accurate, complete, or current.
+            Third-party providers may change their pricing, free-tier limits, features, privacy practices, or terms of service at any time without notice. While we aim to keep listings accurate and current, ToolsOfSaaS does not warrant that all external specifications are complete or up to date. Always verify details directly on the official provider website before subscribing or uploading sensitive data.
           </p>
         </section>
 
         <section>
-          <h2>5. Links</h2>
+          <h2>5. Affiliate Links</h2>
           <p>
-            ToolsOfSaaS has not reviewed all of the sites linked to its website and is not responsible for the contents of any such linked site. The inclusion of any link does not imply endorsement by ToolsOfSaaS.
+            Some outbound links to third-party services are affiliate links that may generate a referral commission at no extra cost to you. Such links are labeled clearly on tool pages. For full details, please review our{' '}
+            <Link href="/affiliate-disclosure/" style={{ color: 'var(--primary)' }}>
+              Affiliate Disclosure
+            </Link>.
+          </p>
+        </section>
+
+        <section>
+          <h2>6. Disclaimer</h2>
+          <p>
+            All tools, estimates, calculators, and directory materials on ToolsOfSaaS are provided on an &quot;as is&quot; basis without warranties of any kind, expressed or implied. ToolsOfSaaS is not responsible for outcomes, billing disputes, or content on external third-party websites.
           </p>
         </section>
       </div>

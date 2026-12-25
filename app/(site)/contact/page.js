@@ -4,16 +4,17 @@ const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'Bhairavi.co@gmail
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://toolsofsaas.com';
 
 export const metadata = {
-  title: 'Contact Us – Support, Submissions & Inquiries',
+  title: 'Contact Us – Tool Submissions, Corrections & Inquiries',
   description:
-    'Have questions or feedback? Contact ToolsOfSaaS. We\'re here to help with tool suggestions, support inquiries, and collaboration requests related to our web tools directory.',
+    'Contact ToolsOfSaaS to suggest a web tool or SaaS app, request a listing update or correction, report a bug, or ask about collaborations.',
   alternates: {
-    canonical: '/contact',
+    canonical: `${siteUrl}/contact/`,
   },
   openGraph: {
     title: 'Contact Us – ToolsOfSaaS',
-    description: 'Get in touch with the ToolsOfSaaS team for support, listings, or feedback.',
-    url: `${siteUrl}/contact`,
+    description:
+      'Get in touch with ToolsOfSaaS for tool suggestions, listing updates, removal requests, or feedback.',
+    url: `${siteUrl}/contact/`,
     type: 'website',
     images: [
       {
@@ -27,7 +28,8 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Contact Us – ToolsOfSaaS',
-    description: 'Get in touch with the ToolsOfSaaS team for support, listings, or feedback.',
+    description:
+      'Get in touch with ToolsOfSaaS for tool suggestions, listing updates, removal requests, or feedback.',
     images: [`${siteUrl}/og-image.png`],
   },
 };
@@ -37,32 +39,32 @@ const contactSchema = {
   '@graph': [
     {
       '@type': 'ContactPage',
-      '@id': `${siteUrl}/contact#webpage`,
-      url: `${siteUrl}/contact`,
+      '@id': `${siteUrl}/contact/#webpage`,
+      url: `${siteUrl}/contact/`,
       name: 'Contact Us – ToolsOfSaaS',
-      description: 'Contact page for ToolsOfSaaS support and directory inquiries.',
+      description: 'Contact page for ToolsOfSaaS support, tool submissions, and listing updates.',
       isPartOf: {
         '@type': 'WebSite',
         '@id': `${siteUrl}/#website`,
-        url: siteUrl,
+        url: `${siteUrl}/`,
         name: 'ToolsOfSaaS',
       },
     },
     {
       '@type': 'BreadcrumbList',
-      '@id': `${siteUrl}/contact#breadcrumb`,
+      '@id': `${siteUrl}/contact/#breadcrumb`,
       itemListElement: [
         {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: siteUrl,
+          item: `${siteUrl}/`,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Contact Us',
-          item: `${siteUrl}/contact`,
+          item: `${siteUrl}/contact/`,
         },
       ],
     },
@@ -80,13 +82,13 @@ export default function ContactPage() {
         <h1>Contact Us</h1>
         <div className="contact-content">
           <p>
-            Have a question about a tool? Want to suggest a new SaaS solution for our directory? Or perhaps you&apos;ve found a bug that needs squashing? We&apos;re all ears!
+            Have a question about a built-in utility or listed tool? Want to suggest a new web app, open-source project, or SaaS product for our directory? Or spotted outdated specs or a bug? We&apos;d love to hear from you.
           </p>
           <p>
-            At <strong>ToolsOfSaaS</strong>, we are committed to providing the most accurate and up-to-date directory of web tools to help you optimize your workflow. Your feedback is crucial in helping us maintain the quality and relevance of our curated collection.
+            At <strong>ToolsOfSaaS</strong>, we work to keep listings accurate, helpful, and transparent. If you are a tool owner or vendor and would like to update your listing details, clarify attribution, or request removal, please email us with the tool URL and details.
           </p>
           <p>
-            Whether you&apos;re a developer looking to list your tool or a user seeking support, please reach out to us via the email below. We aim to respond to all inquiries within 24-48 hours.
+            We aim to respond to all inquiries within 24–48 business hours.
           </p>
 
           <div className="highlight-box">

@@ -1,23 +1,29 @@
-# ToolsOfSaaS - Core Directory & Resources
+# ToolsOfSaaS – Curated Web Tools, Browser Utilities & SaaS Directory
 
-> ToolsOfSaaS (https://toolsofsaas.com/) is a curated directory of fast, 100% free browser-based micro-tools and software-as-a-service (SaaS) utilities. All client tools execute locally on the user's device with zero signups, zero server data storage, and complete privacy.
+> ToolsOfSaaS (https://toolsofsaas.com/) is an independent curated directory combining built-in, browser-based utilities with trusted open-source web apps and vetted third-party SaaS and AI tools. Built-in ToolsOfSaaS utilities run locally in the browser; external listed tools follow their own pricing, account, and privacy policies. Affiliate links, where present, are explicitly disclosed and marked with `rel="sponsored"`.
 
 ## Navigation & Discovery
 - [Homepage](https://toolsofsaas.com/)
-- [All Free Web Tools Directory](https://toolsofsaas.com/tools/)
+- [Tools Directory & Filters](https://toolsofsaas.com/tools/)
 - [Sitemap](https://toolsofsaas.com/sitemap.xml)
 - [Official Blog](https://toolsofsaas.com/blog/)
 - [About Us](https://toolsofsaas.com/about/)
 - [Contact Information](https://toolsofsaas.com/contact/)
 
-## Featured Web Utilities
-- [Amazon Affiliate Commission Calculator](https://toolsofsaas.com/tools/amazon-affiliate-commission-calculator/): Calculate projected Amazon Associates earnings by category tier across 21+ global storefronts with live exchange rates and Excel/Sheets export.
-- [Random Team Generator & Multiday Planner](https://toolsofsaas.com/tools/random-team-generator/): Intelligent grouping tool and multi-round rotation scheduler. Built with a pairing algorithm that minimizes teammate repeat matches across days, rounds, and classroom sessions.
-- [Fair Chore Assigner & Schedule Rotator](https://toolsofsaas.com/tools/chore-assigner/): Household task assigner and fair cleanup chart generator. Uses weighted difficulty scores and rotation schedules to equitably balance duties across roommates or family members.
-- [AI Color Palette Generator](https://toolsofsaas.com/tool/color-palette-gen/): Curated tool to generate harmonized color schemes, export HEX/RGB tokens, and test accessible contrast ratios.
-- [ErrorFixer Diagnostic Platform](https://toolsofsaas.com/tool/errorfixer-smart-error-detection-and-resolution-platform/): Automated debugging and exception diagnostics platform for modern software stacks.
+## Built-In ToolsOfSaaS Utilities (Free, Client-Side)
+- [Amazon Affiliate Commission Calculator](https://toolsofsaas.com/tools/amazon-affiliate-commission-calculator/): Estimate Amazon Associates commissions across 21+ storefronts with live currency conversion and Excel/Sheets export.
+- [Random Team Generator & Multi-Day Rotation Planner](https://toolsofsaas.com/tools/random-team-generator/): Split names into randomized teams and multi-round schedules while minimizing repeat pairings.
+- [Fair Chore Assigner & Cleanup Rotator](https://toolsofsaas.com/tools/chore-assigner/): Distribute household tasks fairly using weighted effort scores and rotation schedules.
 
-## Legal and Compliance Policies
+## Curated External, Open-Source & SaaS Listings
+- [Clocks & Alarms Online](https://toolsofsaas.com/tool/clocks-and-alarms-online/): Browser-based world clock, alarm, stopwatch, and timer suite (Free).
+- [ErrorFixer](https://toolsofsaas.com/tool/errorfixer-smart-error-detection-and-resolution-platform/): HTTP error code diagnostic and troubleshooting platform (Free).
+- [iLovePDF](https://toolsofsaas.com/tool/ilovepdf-online-pdf-tools/): Cloud-based PDF merger, splitter, compressor, editor, and converter by ILOVEPDF, S.L. (Freemium).
+- [draw.io (diagrams.net)](https://toolsofsaas.com/tool/draw-io-diagrams-net/): Free, open-source (Apache 2.0) flowchart, UML, ER, and architecture diagram tool.
+- [Squoosh](https://toolsofsaas.com/tool/squoosh-image-compressor/): Free, open-source (Apache 2.0) client-side WebP/AVIF/MozJPEG/OxiPNG image compressor by GoogleChromeLabs.
+- [CyberChef](https://toolsofsaas.com/tool/cyberchef/): Free, open-source (Apache 2.0) client-side encoding, decoding, hashing, JWT, and regex utility by GCHQ.
+
+## Legal & Disclosure Policies
 - [Privacy Policy](https://toolsofsaas.com/privacy/)
 - [Terms of Service](https://toolsofsaas.com/terms/)
 - [Affiliate Disclosure](https://toolsofsaas.com/affiliate-disclosure/)

@@ -1145,9 +1145,9 @@ export const teamPlannerSeoData = {
   relatedTools: [
     { name: "Fair Chore Assigner", url: "/tools/chore-assigner/", anchorText: "Fair Chore Assigner" },
     { name: "Amazon Affiliate Commission Calculator", url: "/tools/amazon-affiliate-commission-calculator/", anchorText: "Amazon Commission Calculator" },
-    { name: "AI Color Palette Generator", url: "/tool/color-palette-gen/", anchorText: "AI Color Palette Generator" },
+    { name: "draw.io Diagram Tool", url: "/tool/draw-io-diagrams-net/", anchorText: "draw.io Free Flowchart & Diagram Tool" },
     { name: "ErrorFixer Platform", url: "/tool/errorfixer-smart-error-detection-and-resolution-platform/", anchorText: "ErrorFixer Code Resolution" },
-    { name: "All Free Web Utilities", url: "/tools/", anchorText: "Browse All Free Tools" },
+    { name: "All Tools Directory", url: "/tools/", anchorText: "Browse All Tools" },
     { name: "SaaS & Tech Guides", url: "/blog/", anchorText: "Productivity & SaaS Guides" }
   ],
 

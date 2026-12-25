@@ -24,14 +24,14 @@ export default async function HomePage() {
   // Build ItemList / SoftwareApplication structured data for all live tools
   const itemListSchema = {
     '@type': 'ItemList',
-    '@id': `${siteUrl}#tool-list`,
-    name: 'Hand-Picked Free Web Tools & Browser Utilities',
-    description: 'Curated collection of 100% free, client-side browser tools and SaaS utilities.',
+    '@id': `${siteUrl}/#tool-list`,
+    name: 'Curated Web Tools, Browser Utilities & SaaS Apps',
+    description: 'Curated directory of free browser utilities, open-source web apps, and vetted SaaS and AI tools.',
     numberOfItems: tools.length,
     itemListElement: tools.map((tool, index) => {
       const slug = typeof tool.slug === 'string' ? tool.slug : tool.slug?.current;
       const toolUrl = slug
-        ? `${siteUrl}/tool/${slug}`
+        ? `${siteUrl}/tool/${slug}/`
         : tool.href?.startsWith('http')
           ? tool.href
           : `${siteUrl}${tool.href || ''}`;
@@ -45,6 +45,12 @@ export default async function HomePage() {
         // Fallback if image builder fails
       }
 
+      const pricingLabel = (tool.pricing || tool.badge || '').toLowerCase();
+      const isFreeTool = pricingLabel === 'free';
+      const platformDisplay = Array.isArray(tool.platform)
+        ? tool.platform.filter(Boolean).join(', ')
+        : tool.platform;
+
       return {
         '@type': 'ListItem',
         position: index + 1,
@@ -54,22 +60,25 @@ export default async function HomePage() {
           '@type': 'SoftwareApplication',
           '@id': `${toolUrl}#software`,
           name: tool.title,
-          description: tool.description || `Free client-side ${tool.title} browser utility.`,
+          description: tool.description || `${tool.title} listed on ToolsOfSaaS.`,
           url: toolUrl,
           applicationCategory: tool.tag ? tool.tag.replace(/^#/, '') : 'UtilitiesApplication',
-          operatingSystem: 'All / Web Browser',
-          browserRequirements: 'Requires JavaScript and HTML5 support',
+          operatingSystem: platformDisplay || 'Web Browser',
+          browserRequirements: 'Modern web browser with JavaScript enabled',
           ...(imageUrl ? { image: imageUrl } : {}),
-          offers: {
-            '@type': 'Offer',
-            price: '0.00',
-            priceCurrency: 'USD',
-            availability: 'https://schema.org/InStock',
-          },
+          ...(isFreeTool
+            ? {
+                offers: {
+                  '@type': 'Offer',
+                  price: '0.00',
+                  priceCurrency: 'USD',
+                  availability: 'https://schema.org/InStock',
+                },
+              }
+            : {}),
           author: {
             '@type': 'Organization',
             name: tool.author || 'ToolsOfSaaS',
-            url: siteUrl,
           },
         },
       };

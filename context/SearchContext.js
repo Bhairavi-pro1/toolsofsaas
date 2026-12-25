@@ -24,26 +24,30 @@ export function SearchProvider({ children }) {
     return () => window.removeEventListener('popstate', handleUrlChange);
   }, [pathname]);
 
+  const normalizedPath = (pathname || '/').replace(/\/+$/, '') || '/';
+  const isInlineSearchPage = normalizedPath === '/' || normalizedPath === '/tools';
+
   const handleSearchChange = (query) => {
     setSearchQuery(query);
-    
-    // If not on the homepage, redirect to home with search parameter
-    if (pathname !== '/') {
-      const params = new URLSearchParams();
-      if (query) {
-        params.set('search', query);
-      }
-      router.push(`/?${params.toString()}`);
-    } else {
-      // If on the homepage, update the URL search param without pushing a new history state if possible
+
+    // Stay on the current page for both "/" and "/tools/" so filters and context are preserved
+    if (isInlineSearchPage) {
       const params = new URLSearchParams(window.location.search);
       if (query) {
         params.set('search', query);
       } else {
         params.delete('search');
       }
-      const newUrl = params.toString() ? `/?${params.toString()}` : '/';
+      const basePath = normalizedPath === '/' ? '/' : '/tools/';
+      const newUrl = params.toString() ? `${basePath}?${params.toString()}` : basePath;
       window.history.replaceState({ ...window.history.state, as: newUrl, url: newUrl }, '', newUrl);
+    } else {
+      // From non-listing pages (blog, about, tool detail), navigate to home with search query
+      const params = new URLSearchParams();
+      if (query) {
+        params.set('search', query);
+      }
+      router.push(params.toString() ? `/?${params.toString()}` : '/');
     }
   };
 

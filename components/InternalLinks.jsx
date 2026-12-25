@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { ECOSYSTEM_TOOLS } from '@/lib/ecosystemTools';
 
-export default function InternalLinks({ currentPath = '', title = 'Explore More Free Tools & Browser Utilities' }) {
+export default function InternalLinks({ currentPath = '', title = 'Explore More Web Tools & Utilities' }) {
   // Filter out the active tool page to ensure all links lead to distinct destinations
   const visibleTools = ECOSYSTEM_TOOLS.filter((tool) => {
     if (!currentPath) return true;
@@ -16,10 +16,10 @@ export default function InternalLinks({ currentPath = '', title = 'Explore More 
     <section className="internal-links-section" aria-label="ToolsOfSaaS Ecosystem Tools">
       <div className="internal-links-header">
         <div className="internal-links-title-wrap">
-          <span className="internal-links-badge">ToolsOfSaaS Ecosystem</span>
+          <span className="internal-links-badge">ToolsOfSaaS Directory</span>
           <h2 className="internal-links-title">{title}</h2>
           <p className="internal-links-desc">
-            100% free client-side micro-tools with zero signups, instant calculations, and complete local privacy.
+            Explore built-in browser utilities, open-source web apps, and curated SaaS tools with clear pricing and platform specs.
           </p>
         </div>
         <Link href="/tools/" className="internal-links-view-all">

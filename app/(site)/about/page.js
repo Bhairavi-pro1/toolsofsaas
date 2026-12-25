@@ -1,19 +1,20 @@
+import Link from 'next/link';
 import PageWrapper from '@/components/PageWrapper';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://toolsofsaas.com';
 
 export const metadata = {
-  title: 'About Us – Mission, Vision & Curated Web Tools',
+  title: 'About Us – Curated Web Tools, Utilities & SaaS Directory',
   description:
-    'Discover the story behind ToolsOfSaaS. Our mission is to provide a curated, high-performance directory of web-based tools and SaaS solutions to optimize your digital workflow.',
+    'Learn about ToolsOfSaaS—an independent directory combining built-in browser utilities with curated open-source web apps, SaaS platforms, and AI tools.',
   alternates: {
-    canonical: '/about',
+    canonical: `${siteUrl}/about/`,
   },
   openGraph: {
-    title: 'About Us – Mission & Curated Web Tools | ToolsOfSaaS',
+    title: 'About Us – Curated Web Tools & SaaS Directory | ToolsOfSaaS',
     description:
-      'Learn about our mission to curate the best digital utilities and SaaS solutions for creators, developers, and entrepreneurs.',
-    url: `${siteUrl}/about`,
+      'Learn how ToolsOfSaaS curates built-in browser utilities, open-source web apps, and vetted SaaS and AI tools with transparent pricing and privacy specs.',
+    url: `${siteUrl}/about/`,
     type: 'website',
     images: [
       {
@@ -28,7 +29,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'About Us – ToolsOfSaaS',
     description:
-      'Discover the story behind ToolsOfSaaS. Learn how we curate high-performance web tools.',
+      'Learn how ToolsOfSaaS curates browser utilities, open-source apps, and vetted SaaS & AI tools.',
     images: [`${siteUrl}/og-image.png`],
   },
 };
@@ -38,33 +39,33 @@ const aboutSchema = {
   '@graph': [
     {
       '@type': 'AboutPage',
-      '@id': `${siteUrl}/about#webpage`,
-      url: `${siteUrl}/about`,
+      '@id': `${siteUrl}/about/#webpage`,
+      url: `${siteUrl}/about/`,
       name: 'About Us – ToolsOfSaaS',
       description:
-        'Discover the story behind ToolsOfSaaS. Our mission is to provide a curated, high-performance directory of web-based tools.',
+        'ToolsOfSaaS is an independent curated directory of built-in browser utilities, open-source web apps, and vetted SaaS and AI tools.',
       isPartOf: {
         '@type': 'WebSite',
         '@id': `${siteUrl}/#website`,
-        url: siteUrl,
+        url: `${siteUrl}/`,
         name: 'ToolsOfSaaS',
       },
     },
     {
       '@type': 'BreadcrumbList',
-      '@id': `${siteUrl}/about#breadcrumb`,
+      '@id': `${siteUrl}/about/#breadcrumb`,
       itemListElement: [
         {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: siteUrl,
+          item: `${siteUrl}/`,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'About Us',
-          item: `${siteUrl}/about`,
+          item: `${siteUrl}/about/`,
         },
       ],
     },
@@ -82,29 +83,51 @@ export default function AboutPage() {
         <h1>About Us</h1>
         <div className="about-content">
           <p>
-            Welcome to <strong>ToolsOfSaaS</strong>, the premier curated directory for high-performance web-based tools and SaaS solutions. In an era where digital efficiency defines success, we serve as your compass in the vast landscape of online utilities.
+            Welcome to <strong>ToolsOfSaaS</strong>, an independent curated directory of practical web tools, built-in browser utilities, open-source web apps, and vetted SaaS and AI platforms. We help developers, creators, marketers, educators, and everyday users discover reliable tools without digging through noisy link dumps.
           </p>
 
           <div className="highlight-box">
             <h3>Our Mission</h3>
             <p>
-              To empower creators, developers, and entrepreneurs by providing a single, reliable point of access to the most innovative and effective digital tools available on the web today.
+              To make discovering useful software simple, transparent, and trustworthy by listing every tool with clear specs—pricing model, supported platforms, categories, and account requirements—before you click.
             </p>
           </div>
 
-          <h2>Who We Are</h2>
+          <h2>What You Will Find Here</h2>
           <p>
-            We are a team of technology enthusiasts, developers, and digital marketers who understand the frustration of switching between dozens of tabs and software installations. We believe that the most powerful tools should be accessible instantly, right from your browser.
+            ToolsOfSaaS brings together three types of tools in one organized catalog:
+          </p>
+          <ul>
+            <li>
+              <strong>Built-In Browser Utilities:</strong> Lightweight tools hosted directly on ToolsOfSaaS—such as our Random Team Generator, Fair Chore Assigner, and Amazon Affiliate Commission Calculator—that run locally in your browser with no account required.
+            </li>
+            <li>
+              <strong>Open-Source Web Apps:</strong> Widely trusted community and open-source tools (such as draw.io, Squoosh, and CyberChef) linked directly to their official sources with clear license attribution.
+            </li>
+            <li>
+              <strong>Curated SaaS &amp; AI Platforms:</strong> Useful third-party cloud tools (free, freemium, and paid) covering PDF workflows, writing, productivity, and marketing—clearly labeled with their pricing and login requirements.
+            </li>
+          </ul>
+
+          <h2>How We Maintain Accuracy &amp; Transparency</h2>
+          <p>
+            Every external listing links directly to the provider&apos;s official website—never scraped or wrapped in iframes. All third-party product names and trademarks belong to their respective owners, and ToolsOfSaaS is not affiliated with listed vendors unless explicitly stated. Where a listing includes an affiliate link, it is clearly marked with an inline disclosure note and described in our{' '}
+            <Link href="/affiliate-disclosure/" style={{ color: 'var(--primary)' }}>
+              Affiliate Disclosure
+            </Link>.
           </p>
 
-          <h2>What We Do</h2>
+          <h2>Start Exploring</h2>
           <p>
-            Our platform meticulously curates utilities across multiple domains—from SEO and YouTube analytics to productivity suites and developer tools. Every tool listed on ToolsOfSaaS undergoes a selection process to ensure it provides genuine value, reliability, and a superior user experience.
-          </p>
-
-          <h2>Why Choose Us?</h2>
-          <p>
-            Unlike cluttered directories, we focus on quality over quantity. We prioritize tools that are &quot;installer-free,&quot; platform-independent, and designed for immediate impact on your workflow.
+            Use the{' '}
+            <Link href="/tools/" style={{ color: 'var(--primary)' }}>
+              Tools Directory
+            </Link>{' '}
+            to search and filter across Main Category, Sub Category, Pricing, Platform, and Account Requirement, or reach out via our{' '}
+            <Link href="/contact/" style={{ color: 'var(--primary)' }}>
+              Contact page
+            </Link>{' '}
+            to suggest a tool or request a listing update.
           </p>
         </div>
       </div>

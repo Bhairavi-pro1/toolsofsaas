@@ -10,17 +10,17 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://toolsofsaas.com';
 export const revalidate = 86400; // 24-hour edge cache
 
 export const metadata = {
-  title: 'Blog – SaaS Insights, Tech Tutorials & Web Tool Reviews',
+  title: 'Blog – Web Tool Guides, Open-Source Picks & SaaS Insights',
   description:
-    'Stay up to date with the latest SaaS tools, digital workflows, software tutorials, and productivity guides on the ToolsOfSaaS blog.',
+    'Read practical guides, tutorials, and reviews covering browser utilities, open-source web apps, affiliate calculators, and modern SaaS & AI tools.',
   alternates: {
-    canonical: '/blog',
+    canonical: `${siteUrl}/blog/`,
   },
   openGraph: {
-    title: 'Blog – SaaS Insights & Web Tool Reviews | ToolsOfSaaS',
+    title: 'Blog – Web Tool Guides & SaaS Insights | ToolsOfSaaS',
     description:
-      'Stay up to date with the latest SaaS tools, digital workflows, tutorials, and productivity guides.',
-    url: `${siteUrl}/blog`,
+      'Read practical guides, tutorials, and reviews covering browser utilities, open-source web apps, and modern SaaS & AI tools.',
+    url: `${siteUrl}/blog/`,
     type: 'website',
     images: [
       {
@@ -33,8 +33,9 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Blog – SaaS Insights & Guides | ToolsOfSaaS',
-    description: 'Explore the latest tutorials, SaaS reviews, and digital workflow guides.',
+    title: 'Blog – Web Tool Guides & SaaS Insights | ToolsOfSaaS',
+    description:
+      'Practical tutorials, reviews, and workflow guides covering browser utilities, open-source apps, and SaaS tools.',
     images: [`${siteUrl}/og-image.png`],
   },
 };
@@ -44,31 +45,31 @@ const blogSchema = {
   '@graph': [
     {
       '@type': 'Blog',
-      '@id': `${siteUrl}/blog#blog`,
-      url: `${siteUrl}/blog`,
+      '@id': `${siteUrl}/blog/#blog`,
+      url: `${siteUrl}/blog/`,
       name: 'ToolsOfSaaS Blog',
-      description: 'SaaS insights, software reviews, tutorials, and productivity workflows.',
+      description: 'Practical guides, tutorials, and reviews covering browser utilities, open-source apps, and SaaS & AI tools.',
       publisher: {
         '@type': 'Organization',
         name: 'ToolsOfSaaS',
-        url: siteUrl,
+        url: `${siteUrl}/`,
       },
     },
     {
       '@type': 'BreadcrumbList',
-      '@id': `${siteUrl}/blog#breadcrumb`,
+      '@id': `${siteUrl}/blog/#breadcrumb`,
       itemListElement: [
         {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: siteUrl,
+          item: `${siteUrl}/`,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Blog',
-          item: `${siteUrl}/blog`,
+          item: `${siteUrl}/blog/`,
         },
       ],
     },

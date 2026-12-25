@@ -166,13 +166,13 @@ export default function ToolsGrid({
         <h1>
           {title || (
             <>
-              Hand-Picked Free Web Tools & <span style={{ color: 'var(--primary)' }}>Browser Utilities</span>
+              Curated Web Tools, Browser Utilities & <span style={{ color: 'var(--primary)' }}>SaaS Apps</span>
             </>
           )}
         </h1>
         <p>
           {subtitle ||
-            'A focused suite of fast, 100% client-side micro-tools to streamline your workflow. Zero signups, zero paywalls, and complete data privacy.'}
+            'Discover hand-picked free browser utilities, open-source web apps, and vetted SaaS & AI tools—clearly organized with pricing, platform, and login details.'}
         </p>
 
         {showCategoryFilter ? (

@@ -6,14 +6,14 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://toolsofsaas.com';
 export const metadata = {
   title: 'Affiliate Disclosure – Transparency & FTC Compliance',
   description:
-    'Read our affiliate disclosure policy. ToolsOfSaaS explains how we use affiliate links and maintain editorial independence and transparency.',
+    'Read our affiliate disclosure policy. ToolsOfSaaS explains how affiliate links are labeled, how commissions work, and how we maintain editorial independence.',
   alternates: {
-    canonical: '/affiliate-disclosure',
+    canonical: `${siteUrl}/affiliate-disclosure/`,
   },
   openGraph: {
     title: 'Affiliate Disclosure – ToolsOfSaaS',
-    description: 'Our commitment to transparency, honest reviews, and FTC compliance.',
-    url: `${siteUrl}/affiliate-disclosure`,
+    description: 'Our commitment to transparency, honest listings, and FTC compliance.',
+    url: `${siteUrl}/affiliate-disclosure/`,
     type: 'website',
     images: [
       {
@@ -27,7 +27,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Affiliate Disclosure – ToolsOfSaaS',
-    description: 'Our commitment to transparency, honest reviews, and FTC compliance.',
+    description: 'Our commitment to transparency, honest listings, and FTC compliance.',
     images: [`${siteUrl}/og-image.png`],
   },
 };
@@ -37,32 +37,32 @@ const disclosureSchema = {
   '@graph': [
     {
       '@type': 'WebPage',
-      '@id': `${siteUrl}/affiliate-disclosure#webpage`,
-      url: `${siteUrl}/affiliate-disclosure`,
+      '@id': `${siteUrl}/affiliate-disclosure/#webpage`,
+      url: `${siteUrl}/affiliate-disclosure/`,
       name: 'Affiliate Disclosure – ToolsOfSaaS',
       description: 'Affiliate disclosure and transparency guidelines for ToolsOfSaaS.',
       isPartOf: {
         '@type': 'WebSite',
         '@id': `${siteUrl}/#website`,
-        url: siteUrl,
+        url: `${siteUrl}/`,
         name: 'ToolsOfSaaS',
       },
     },
     {
       '@type': 'BreadcrumbList',
-      '@id': `${siteUrl}/affiliate-disclosure#breadcrumb`,
+      '@id': `${siteUrl}/affiliate-disclosure/#breadcrumb`,
       itemListElement: [
         {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: siteUrl,
+          item: `${siteUrl}/`,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Affiliate Disclosure',
-          item: `${siteUrl}/affiliate-disclosure`,
+          item: `${siteUrl}/affiliate-disclosure/`,
         },
       ],
     },
@@ -78,48 +78,50 @@ export default function AffiliateDisclosurePage() {
       />
       <div className="container content-page">
         <h1>Affiliate Disclosure</h1>
-        <p style={{ textAlign: 'center', marginBottom: '30px' }}>Last Updated: June 26, 2026</p>
+        <p style={{ textAlign: 'center', marginBottom: '30px' }}>Last Updated: December 25, 2026</p>
 
         <section style={{ marginBottom: '25px' }}>
           <h2>1. Overview and Commitment to Transparency</h2>
           <p>
-            In compliance with the Federal Trade Commission (FTC) guidelines and in alignment with our commitment to transparency, experience, expertise, authoritativeness, and trustworthiness (E-E-A-T), we are providing this disclosure page.
+            In compliance with Federal Trade Commission (FTC) endorsement guidelines and our commitment to transparency, we clearly disclose our affiliate relationships on this page and on individual tool listings.
           </p>
           <p style={{ marginTop: '15px' }}>
-            ToolsOfSaaS is an independent directory of web-based tools and SaaS utilities. To fund the research, hosting, development, and upkeep of our completely free-to-use directory, we participate in various affiliate marketing programs. This means that we may earn a small referral commission if you choose to purchase or subscribe to products or services through our links.
+            ToolsOfSaaS is an independent directory of built-in browser utilities, open-source web apps, and third-party SaaS and AI tools. To help support hosting, research, and ongoing maintenance of this free-to-browse directory, we participate in select affiliate and referral programs. This means we may earn a commission if you sign up for a paid plan or purchase through an affiliate link.
           </p>
         </section>
 
         <section style={{ marginBottom: '25px' }}>
-          <h2>2. How Affiliate Links Work</h2>
+          <h2>2. How Affiliate Links Work &amp; Are Labeled</h2>
           <p>
-            When you browse the SaaS listings, read blog reviews, or utilize recommendations on ToolsOfSaaS, you will encounter outbound links pointing to external services. Some of these outbound links contain custom tracking parameters (affiliate links).
-          </p>
-          <p style={{ marginTop: '15px' }}>
-            If you click on one of these tracking links and complete a purchase or sign up for a paid subscription within a specific cookie duration window, the vendor provides us with a small referral commission.
-          </p>
-          <p style={{ marginTop: '15px', fontWeight: 'bold', color: 'var(--primary)' }}>
-            This referral fee is paid entirely by the vendor and incurs absolutely NO additional cost to you.
-          </p>
-        </section>
-
-        <section style={{ marginBottom: '25px' }}>
-          <h2>3. Our Editorial Standards and Honesty Pledge</h2>
-          <p>
-            We take pride in the quality and independence of our directory. While we receive commissions, this does not influence our evaluation of the software tools we catalog. We do not accept payment to provide positive reviews for poor quality tools.
-          </p>
-          <p style={{ marginTop: '15px' }}>
-            Our review guidelines ensure:
+            When a tool listing uses an affiliate link, we mark it clearly in two ways:
           </p>
           <ul style={{ paddingLeft: '20px', marginTop: '10px', lineHeight: '1.6' }}>
             <li style={{ marginBottom: '8px' }}>
-              <strong>User First:</strong> Tools are indexed based on utility, performance, security, and accessibility.
+              A visible <strong>&quot;Affiliate link · No extra cost to you&quot;</strong> notice directly beneath the outbound button on that tool&apos;s page.
             </li>
             <li style={{ marginBottom: '8px' }}>
-              <strong>Unbiased Evaluation:</strong> If a tool has drawbacks, limitations, or poor mobile responsiveness, we clearly state so regardless of their affiliate program parameters.
+              The HTML attribute <code>rel=&quot;sponsored noopener noreferrer&quot;</code> so browsers and search engines recognize the referral link accurately.
+            </li>
+          </ul>
+          <p style={{ marginTop: '15px', fontWeight: 'bold', color: 'var(--primary)' }}>
+            Any referral commission is paid by the vendor and adds zero extra cost to you.
+          </p>
+        </section>
+
+        <section style={{ marginBottom: '25px' }}>
+          <h2>3. Editorial Independence</h2>
+          <p>
+            Affiliate relationships do not dictate which tools we list or how we describe them:
+          </p>
+          <ul style={{ paddingLeft: '20px', marginTop: '10px', lineHeight: '1.6' }}>
+            <li style={{ marginBottom: '8px' }}>
+              <strong>Balanced Catalog:</strong> Free and open-source tools are featured alongside freemium and paid commercial SaaS platforms.
             </li>
             <li style={{ marginBottom: '8px' }}>
-              <strong>Equal Presentation:</strong> Free open-source alternatives are highlighted alongside paid commercial services to guarantee users find the best fit.
+              <strong>Accurate Labeling:</strong> Pricing models, login requirements, and privacy distinctions (local browser vs. cloud-processed) are labeled honestly regardless of affiliate status.
+            </li>
+            <li style={{ marginBottom: '8px' }}>
+              <strong>Official Destinations:</strong> Every listing points directly to the official provider domain—always verify current pricing and terms on the vendor&apos;s website before purchasing.
             </li>
           </ul>
         </section>
@@ -127,21 +129,14 @@ export default function AffiliateDisclosurePage() {
         <section style={{ marginBottom: '25px' }}>
           <h2>4. Affiliate Partners</h2>
           <p>
-            ToolsOfSaaS may engage in partnerships with several affiliate network registries, including but not limited to Impact Radius, ShareASale, CJ Affiliate, Amazon Services LLC Associates Program, ClickBank, and direct SaaS partner programs.
-          </p>
-        </section>
-
-        <section style={{ marginBottom: '25px' }}>
-          <h2>5. Your Support Matters</h2>
-          <p>
-            By purchasing or registering through our referral links, you are directly helping us cover server expenses, developer fees, and licensing requirements necessary to expand and maintain our free utilities directory. We sincerely appreciate your support in helping us build the ultimate web tools platform.
+            ToolsOfSaaS may participate in direct SaaS partner programs and affiliate networks such as Amazon Services LLC Associates Program, Impact, ShareASale, CJ Affiliate, or similar programs.
           </p>
         </section>
 
         <section>
-          <h2>6. Questions and Contact</h2>
+          <h2>5. Questions and Contact</h2>
           <p>
-            If you have any questions or require further clarification regarding our affiliate relationships, please reach out to us at{' '}
+            If you have any questions about our affiliate relationships or disclosures, please contact us at{' '}
             <a href={`mailto:${contactEmail}`} style={{ color: 'var(--primary)' }}>
               {contactEmail}
             </a>.

@@ -1,224 +1,228 @@
+const FAQS = [
+  {
+    q: "What is ToolsOfSaaS?",
+    a: "ToolsOfSaaS is a curated directory of free browser utilities, open-source web apps, and vetted SaaS and AI tools across productivity, PDF, diagramming, image optimization, developer diagnostics, and marketing. Each listing clearly labels its pricing model, platform support, and login requirements so you can pick the right tool quickly.",
+  },
+  {
+    q: "Are all tools on ToolsOfSaaS free to use?",
+    a: "No—ToolsOfSaaS lists both free and freemium/paid tools. Our built-in browser utilities (such as the Random Team Generator, Chore Assigner, and Amazon Affiliate Commission Calculator) and open-source tools (like draw.io, Squoosh, and CyberChef) are free. External SaaS and AI tools may offer free tiers with optional paid upgrades, which are labeled on each tool card and detail page.",
+  },
+  {
+    q: "How do ToolsOfSaaS listings handle privacy and data security?",
+    a: "Privacy depends on where a tool runs. ToolsOfSaaS built-in utilities and select open-source web apps run locally inside your browser, meaning your inputs stay on your device. External cloud-based SaaS and AI tools process data on their own servers under their respective privacy policies and terms—always review a third-party provider’s policy before uploading sensitive files.",
+  },
+  {
+    q: "What types of tools can I find on ToolsOfSaaS?",
+    a: "You can discover built-in browser micro-tools, open-source web utilities, developer and debugging tools, PDF and document workflows, image compressors and converters, diagramming and whiteboard apps, time utilities, affiliate calculators, and AI writing tools. Use the /tools/ directory to filter by Main Category, Sub Category, Pricing, Platform, and Account Requirement.",
+  },
+  {
+    q: "Is ToolsOfSaaS affiliated with the third-party tools listed on the site?",
+    a: "No. ToolsOfSaaS is an independent directory and is not owned by, sponsored by, or officially partnered with third-party tool providers unless explicitly stated. Some external listings may contain affiliate links—always clearly labeled with a disclosure note and rel=\"sponsored\"—which may earn ToolsOfSaaS a commission at no extra cost to you.",
+  },
+  {
+    q: "Do I need an account to browse ToolsOfSaaS or use listed tools?",
+    a: "You never need an account to browse, search, or filter ToolsOfSaaS. Built-in utilities and many open-source tools work immediately without logging in, while certain external SaaS or AI platforms require a free or paid account on their own website—noted clearly under Account Requirement on each listing.",
+  },
+];
+
 export const homeSeoData = {
-  h1: "Hand-Picked Free Web Tools & Instant Browser Utilities",
+  h1: "Curated Directory of Web Tools, Browser Utilities & SaaS Apps",
+
   whyChooseUs: {
-    title: "Why Hand-Crafted Browser Utilities Beat Bloated Marketplaces",
-    description: "Instead of overwhelming you with thousands of paywalled, complex SaaS listings, ToolsOfSaaS delivers a focused, hand-picked suite of lightweight web utilities that do one job exceptionally well — running 100% locally in your browser.",
+    title: "Why Use ToolsOfSaaS to Discover Better Tools",
+    description:
+      "ToolsOfSaaS brings together practical, hand-picked tools in one clean directory—combining our own privacy-first browser utilities with trusted open-source web apps and vetted third-party SaaS and AI platforms. Every listing focuses on transparent specs so you know the pricing, platform, and login model before you click.",
     points: [
       {
-        title: "Client-Side Privacy Guarantee",
-        desc: "All computations, transformations, and team scheduling algorithms execute directly in your local browser memory. Your data, text, and inputs are never transmitted to external servers or logged in remote databases."
+        title: "Clear Specs Before You Click",
+        desc: "Every tool page breaks down pricing (Free, Freemium, or Paid), supported platforms, main and sub categories, and account requirements up front—saving you from surprise signups or hidden limits.",
       },
       {
-        title: "Zero Signups & Instant Access",
-        desc: "Skip tedious registrations, email verifications, and credit card requirements. Every tool is ready to use the moment you open it, bypassing corporate IT review delays."
+        title: "Built-In Browser Utilities & Curated SaaS",
+        desc: "Use fast, client-side tools built directly by ToolsOfSaaS alongside standout open-source projects (like draw.io, Squoosh, and CyberChef) and reputable cloud SaaS and AI platforms.",
       },
       {
-        title: "Curated Utility Focus",
-        desc: "Rather than indexing massive catalogs of untested links, each tool in our collection is purposefully crafted for fast execution, responsive mobile layouts, and zero-distraction workflows."
+        title: "Honest Privacy Distinctions",
+        desc: "We clearly distinguish local browser-based utilities (where inputs stay on your device) from cloud-processed external services that follow their own privacy policies and terms.",
       },
       {
-        title: "100% Free Forever",
-        desc: "No hidden subscription tiers, trial expirations, export watermarks, or usage limits. Every feature across all utilities is completely open and free for daily personal and team use."
-      }
-    ]
+        title: "Independent & Transparent Disclosures",
+        desc: "All descriptions are written independently to help you evaluate tools objectively. Any listing using an affiliate link is clearly labeled and follows transparent disclosure practices.",
+      },
+    ],
   },
 
   howToUse: {
-    title: "How to Use ToolsOfSaaS",
+    title: "How to Find the Right Tool on ToolsOfSaaS",
     steps: [
       {
-        title: "Select a Hand-Picked Utility",
-        desc: "Browse our focused catalog of productivity generators, formatting tools, and developer utilities right on the homepage grid."
+        title: "Browse or Search the Catalog",
+        desc: "Explore featured utilities directly on the homepage or open the full Tools Directory to search across titles, descriptions, main categories, and sub categories in real time.",
       },
       {
-        title: "Filter by Keyword or Category",
-        desc: "Use the instant search bar to find the exact micro-tool you need — such as team generators, multiday planners, or code formatters."
+        title: "Filter by Your Exact Needs",
+        desc: "On the /tools/ page, filter by Main Category, Sub Category, Pricing model (Free or Freemium), Platform (Web, Desktop, Mobile, Self-Hosted), and Account Requirement.",
       },
       {
-        title: "Run Instantly in Your Browser",
-        desc: "Launch any tool with zero wait time. Input your data, customize parameters, and see real-time results computed client-side."
+        title: "Review Features, Specs & FAQs",
+        desc: "Open any tool’s detail page for a concise overview, key highlights, technical specs, and frequently asked questions covering licensing, privacy, and usage.",
       },
       {
-        title: "Copy or Export in One Click",
-        desc: "Extract formatted results straight to your clipboard, or export clean PDFs and text files without unwanted watermarks or advertisements."
-      }
-    ]
+        title: "Launch Directly with Zero Detours",
+        desc: "Built-in ToolsOfSaaS utilities launch right inside the site, while external tools link directly to the provider’s official website—never wrapped in iframes or deceptive redirects.",
+      },
+    ],
   },
 
   benefits: {
-    title: "Core Benefits of Client-Side Web Utilities",
+    title: "Who ToolsOfSaaS Is Built For",
     items: [
       {
-        title: "Blazing Execution Speed",
-        desc: "Without server round-trips or database latency, tools calculate and generate outputs in milliseconds directly using your device hardware."
+        title: "Developers & Technical Teams",
+        desc: "Quickly access HTTP error diagnostics, data encoding/decoding (CyberChef), diagramming (draw.io), and browser-based dev utilities without hunting through cluttered forums.",
       },
       {
-        title: "Enterprise & Classroom Safe",
-        desc: "Because no sensitive roster names or company data leave your machine, tools meet strict compliance standards (GDPR, FERPA, internal privacy policies)."
+        title: "Creators, Marketers & Affiliates",
+        desc: "Estimate Amazon Associates earnings across global storefronts, compress web images into WebP/AVIF, manage PDFs, and discover vetted writing and workflow software.",
       },
       {
-        title: "Seamless Mobile & Desktop Harmony",
-        desc: "Engineered with responsive touch controls and clean viewports so you can generate teams or run utilities from smartphones, tablets, or workstations."
+        title: "Educators, Teams & Households",
+        desc: "Split rosters into balanced multi-day teams, assign weighted household chores fairly, and stay on schedule with instant browser-based planners and timers.",
       },
       {
-        title: "Offline-Ready Architecture",
-        desc: "Once cached by your browser, core scripts continue operating smoothly even if your internet connection drops or you work on the go."
-      }
-    ]
+        title: "Everyday Productivity Users",
+        desc: "Find reliable, modern alternatives across desktop, tablet, and mobile devices with fast page loads and adaptive dark/light themes.",
+      },
+    ],
   },
 
   keyFeatures: {
-    title: "Platform Highlights & Tool Architecture",
+    title: "Platform Highlights & Directory Standards",
     cards: [
       {
-        title: "Instant Live Filtering",
-        desc: "Search and discover utilities without page refreshes, powered by lightweight client-side state."
+        title: "Structured Multi-Facet Filtering",
+        desc: "Combine Main Category, Sub Category, Pricing, Platform, and Account Requirement filters to pinpoint tools in seconds on both desktop and mobile.",
       },
       {
-        title: "Adaptive Dark & Light Theme",
-        desc: "Switch between modern dark mode and high-contrast light mode to fit your preferred workspace environment."
+        title: "Official Links & Clear Attribution",
+        desc: "External tools link directly to their official source with provider attribution, independent listing notes, and explicit affiliate disclosures where applicable.",
       },
       {
-        title: "Zero-Data Telemetry",
-        desc: "Built from the ground up to respect user confidentiality — zero tracking of input contents, rosters, or code."
+        title: "Adaptive Dark & Light Mode",
+        desc: "Comfortable reading and tool navigation in any lighting environment with automatic theme support and responsive mobile-first layouts.",
       },
       {
-        title: "Non-Intrusive Workflow",
-        desc: "Clean user interfaces without pop-up traps, paywall gates, or compulsory newsletter signups."
-      }
-    ]
+        title: "Regularly Curated & Updated",
+        desc: "Every new addition includes structured metadata, practical highlights, and FAQ guidance so both humans and search engines understand what the tool does.",
+      },
+    ],
   },
 
   comparison: {
-    title: "How ToolsOfSaaS Compares with Traditional Tool Outlets",
-    headers: ["Feature / Metric", "ToolsOfSaaS (Instant Tools)", "Standard Online Converters", "Heavy Cloud SaaS Apps"],
+    title: "How ToolsOfSaaS Compares with Generic Directories",
+    headers: [
+      "Criteria",
+      "ToolsOfSaaS",
+      "Massive Unvetted Lists",
+      "Vendor-Only Landing Pages",
+    ],
     rows: [
       {
-        metric: "Access Friction",
-        ours: "Instant 1-Click (Zero Signup)",
-        others: ["Ad redirects & captcha gates", "Mandatory sign-up & email confirmation"]
+        metric: "Tool Variety",
+        ours: "Built-in utilities + open-source + vetted SaaS & AI",
+        others: [
+          "Thousands of mixed or outdated links",
+          "Single product with no alternatives",
+        ],
       },
       {
-        metric: "Data Privacy",
-        ours: "100% Client-Side (Zero Storage)",
-        others: ["Server-side uploads & log retention", "Cloud database synchronization & tracking"]
+        metric: "Pricing Transparency",
+        ours: "Clear Free / Freemium / Paid labels on every card",
+        others: [
+          "Often missing or outdated pricing tags",
+          "May require demos or signup to see plans",
+        ],
       },
       {
-        metric: "Cost & Limits",
-        ours: "100% Free Forever (No Paywalls)",
-        others: ["Freemium limits & locked exports", "Paid subscriptions ($15–$50/month)"]
+        metric: "Privacy Clarity",
+        ours: "Distinguishes local browser vs. cloud-processed tools",
+        others: [
+          "Rarely explains where data is processed",
+          "Often buried in long legal pages",
+        ],
       },
       {
-        metric: "Execution Latency",
-        ours: "Instant in-browser JS (0 ms delay)",
-        others: ["Server queue processing wait times", "Heavy dashboard download & network latency"]
+        metric: "Navigation & Filtering",
+        ours: "Live search + 5-group filter modal (desktop & mobile)",
+        others: [
+          "Cluttered menus and noisy popups",
+          "N/A",
+        ],
       },
       {
-        metric: "User Experience",
-        ours: "Clean, distraction-free interface",
-        others: ["Cluttered with popups & interstitial ads", "Complex navigation & feature bloat"]
+        metric: "Affiliate Disclosure",
+        ours: "Explicitly labeled with rel=\"sponsored\" & disclosure page",
+        others: [
+          "Hidden or unlabeled referral redirects",
+          "N/A",
+        ],
       },
       {
-        metric: "Offline Capability",
-        ours: "Runs offline once cached",
-        others: ["Requires constant internet connection", "Fails without active cloud connection"]
-      }
-    ]
+        metric: "Built-In Utilities",
+        ours: "Instant browser tools directly on ToolsOfSaaS",
+        others: [
+          "Outbound links only",
+          "Account usually required",
+        ],
+      },
+    ],
   },
 
-  faqs: [
-    {
-      q: "What is ToolsOfSaaS?",
-      a: "ToolsOfSaaS is a focused collection of 100% free, hand-picked browser utilities and micro-tools. We specialize in fast, client-side applications like team generators, scheduling planners, and productivity tools that run directly in your browser without requiring accounts or software downloads."
-    },
-    {
-      q: "Why focus on a hand-picked collection instead of thousands of directory listings?",
-      a: "Massive software directories often list thousands of outdated, paywalled, or abandonware tools that require tedious registrations. ToolsOfSaaS takes the opposite approach: we offer a carefully vetted set of high-utility tools where every feature works immediately, client-side, with zero friction."
-    },
-    {
-      q: "Is my data private when using ToolsOfSaaS utilities?",
-      a: "Yes, completely. Our tools execute locally in your web browser using JavaScript. The names, text, files, and calculations you input are processed in your device's memory and are never uploaded, logged, or stored on our servers."
-    },
-    {
-      q: "Are there any hidden costs, paywalls, or export limits?",
-      a: "No. All tools on ToolsOfSaaS are 100% free to use with all features unlocked. We support hosting and ongoing development through non-intrusive banner placements, ensuring no paywalls, credits, or subscription locks."
-    },
-    {
-      q: "Can I use these tools on mobile devices or offline?",
-      a: "Yes. Every tool is built with a responsive interface optimized for mobile phones, tablets, and desktop computers. Because the logic runs locally in your browser, once a tool page is loaded, many utilities will continue functioning even without an active internet connection."
-    }
-  ],
+  faqs: FAQS,
 
   schemas: {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
-        "@id": "https://toolsofsaas.com#website",
-        "url": "https://toolsofsaas.com",
-        "name": "ToolsOfSaaS",
-        "description": "Hand-picked suite of free, privacy-first web utilities and instant browser micro-tools.",
-        "publisher": {
-          "@type": "Organization",
-          "name": "ToolsOfSaaS",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://toolsofsaas.com/favicon.png"
-          }
+        "@type": "Organization",
+        "@id": "https://toolsofsaas.com/#organization",
+        name: "ToolsOfSaaS",
+        url: "https://toolsofsaas.com/",
+        logo: {
+          "@type": "ImageObject",
+          url: "https://toolsofsaas.com/favicon.png",
         },
-        "potentialAction": {
+        description:
+          "Independent curated directory of free browser utilities, open-source web apps, and vetted SaaS and AI tools.",
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://toolsofsaas.com/#website",
+        url: "https://toolsofsaas.com/",
+        name: "ToolsOfSaaS",
+        description:
+          "Discover curated browser utilities, free open-source web apps, and vetted SaaS and AI tools with clear pricing, platform, and login specs.",
+        publisher: {
+          "@id": "https://toolsofsaas.com/#organization",
+        },
+        potentialAction: {
           "@type": "SearchAction",
-          "target": "https://toolsofsaas.com/?search={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
+          target: "https://toolsofsaas.com/tools/?search={search_term_string}",
+          "query-input": "required name=search_term_string",
+        },
       },
       {
         "@type": "FAQPage",
-        "@id": "https://toolsofsaas.com#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is ToolsOfSaaS?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "ToolsOfSaaS is a focused collection of 100% free, hand-picked browser utilities and micro-tools. We specialize in fast, client-side applications like team generators, scheduling planners, and productivity tools that run directly in your browser without requiring accounts or software downloads."
-            }
+        "@id": "https://toolsofsaas.com/#faq",
+        mainEntity: FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.a,
           },
-          {
-            "@type": "Question",
-            "name": "Why focus on a hand-picked collection instead of thousands of directory listings?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Massive software directories often list thousands of outdated, paywalled, or abandonware tools that require tedious registrations. ToolsOfSaaS takes the opposite approach: we offer a carefully vetted set of high-utility tools where every feature works immediately, client-side, with zero friction."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is my data private when using ToolsOfSaaS utilities?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, completely. Our tools execute locally in your web browser using JavaScript. The names, text, files, and calculations you input are processed in your device's memory and are never uploaded, logged, or stored on our servers."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are there any hidden costs, paywalls, or export limits?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. All tools on ToolsOfSaaS are 100% free to use with all features unlocked. We support hosting and ongoing development through non-intrusive banner placements, ensuring no paywalls, credits, or subscription locks."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use these tools on mobile devices or offline?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Every tool is built with a responsive interface optimized for mobile phones, tablets, and desktop computers. Because the logic runs locally in your browser, once a tool page is loaded, many utilities will continue functioning even without an active internet connection."
-            }
-          }
-        ]
-      }
-    ]
-  }
+        })),
+      },
+    ],
+  },
 };
-

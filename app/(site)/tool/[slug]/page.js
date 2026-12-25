@@ -99,7 +99,7 @@ export async function generateMetadata({ params }) {
       title: pageTitle,
       description: pageDesc,
       type: 'website',
-      url: `${siteUrl}/tool/${slug}`,
+      url: `${siteUrl}/tool/${slug}/`,
       images: tool.iconImage
         ? [
             {
@@ -118,7 +118,7 @@ export async function generateMetadata({ params }) {
         : [`${siteUrl}/og-image.png`],
     },
     alternates: {
-      canonical: `/tool/${slug}`,
+      canonical: `/tool/${slug}/`,
     },
   };
 }
@@ -189,53 +189,59 @@ export default async function ToolDetailPage({ params }) {
     ? tool.faqs.filter((f) => f?.question?.trim() && f?.answer?.trim())
     : [];
 
+  const pricingLabel = (tool.pricing || tool.badge || '').toLowerCase();
+  const isFreeTool = pricingLabel === 'free';
+
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': ['SoftwareApplication', 'WebApplication'],
-        '@id': `${siteUrl}/tool/${slug}#software`,
+        '@id': `${siteUrl}/tool/${slug}/#software`,
         name: tool.title,
-        description: tool.description || tool.longDescription || `Free client-side ${tool.title} browser utility.`,
-        url: `${siteUrl}/tool/${slug}`,
+        description: tool.description || tool.longDescription || `${tool.title} listed on ToolsOfSaaS.`,
+        url: `${siteUrl}/tool/${slug}/`,
         applicationCategory: tool.tag ? tool.tag.replace(/^#/, '') : 'UtilitiesApplication',
         operatingSystem: platformDisplay || 'All / Web Browser',
         browserRequirements: 'Requires JavaScript and HTML5 support in modern web browsers.',
         ...(imageUrl ? { image: imageUrl, screenshot: imageUrl } : {}),
         ...(tool.features && tool.features.length > 0 ? { featureList: tool.features.join(', ') } : {}),
-        offers: {
-          '@type': 'Offer',
-          price: '0.00',
-          priceCurrency: 'USD',
-          availability: 'https://schema.org/InStock',
-        },
+        ...(isFreeTool
+          ? {
+              offers: {
+                '@type': 'Offer',
+                price: '0.00',
+                priceCurrency: 'USD',
+                availability: 'https://schema.org/InStock',
+              },
+            }
+          : {}),
         author: {
           '@type': 'Organization',
           name: tool.author || 'ToolsOfSaaS',
-          url: siteUrl,
         },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `${siteUrl}/tool/${slug}#breadcrumb`,
+        '@id': `${siteUrl}/tool/${slug}/#breadcrumb`,
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: siteUrl,
+            item: `${siteUrl}/`,
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Tools',
-            item: `${siteUrl}/#tools`,
+            item: `${siteUrl}/tools/`,
           },
           {
             '@type': 'ListItem',
             position: 3,
             name: tool.title,
-            item: `${siteUrl}/tool/${slug}`,
+            item: `${siteUrl}/tool/${slug}/`,
           },
         ],
       },
@@ -243,7 +249,7 @@ export default async function ToolDetailPage({ params }) {
         ? [
             {
               '@type': 'FAQPage',
-              '@id': `${siteUrl}/tool/${slug}#faq`,
+              '@id': `${siteUrl}/tool/${slug}/#faq`,
               mainEntity: validFaqs.map((faq) => ({
                 '@type': 'Question',
                 name: faq.question.trim(),
@@ -274,7 +280,7 @@ export default async function ToolDetailPage({ params }) {
         <nav className="tool-breadcrumbs" aria-label="Breadcrumb">
           <Link href="/" className="breadcrumb-link">Home</Link>
           <span className="breadcrumb-separator">/</span>
-          <Link href="/" className="breadcrumb-link">Tools</Link>
+          <Link href="/tools/" className="breadcrumb-link">Tools</Link>
           <span className="breadcrumb-separator">/</span>
           <span className="breadcrumb-current">{tool.title}</span>
         </nav>
@@ -348,20 +354,28 @@ export default async function ToolDetailPage({ params }) {
                   </svg>
                 </Link>
               ) : (
-                <a
-                  href={tool.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Visit ${tool.title || 'tool'} website (opens in a new tab)`}
-                  className="tool-visit-btn"
-                >
-                  <span>Visit Website</span>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
-                </a>
+                <>
+                  <a
+                    href={tool.href}
+                    target="_blank"
+                    rel={tool.isAffiliate ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
+                    aria-label={`Visit ${tool.title || 'tool'} website (opens in a new tab)`}
+                    className="tool-visit-btn"
+                  >
+                    <span>Visit Website</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                  {tool.isAffiliate && (
+                    <p className="tool-affiliate-note">
+                      Affiliate link ·{' '}No extra cost to you
+                      {/* <Link href="/affiliate-disclosure/">No extra cost to you</Link> */}
+                    </p>
+                  )}
+                </>
               )
             ) : null}
           </div>
