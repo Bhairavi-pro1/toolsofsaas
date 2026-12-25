@@ -22,6 +22,9 @@
 - [draw.io (diagrams.net)](https://toolsofsaas.com/tool/draw-io-diagrams-net/): Free, open-source (Apache 2.0) flowchart, UML, ER, and architecture diagram tool.
 - [Squoosh](https://toolsofsaas.com/tool/squoosh-image-compressor/): Free, open-source (Apache 2.0) client-side WebP/AVIF/MozJPEG/OxiPNG image compressor by GoogleChromeLabs.
 - [CyberChef](https://toolsofsaas.com/tool/cyberchef/): Free, open-source (Apache 2.0) client-side encoding, decoding, hashing, JWT, and regex utility by GCHQ.
+- [StealthWriter AI](https://toolsofsaas.com/tool/stealthwriter-ai/): AI writing refinement, rewriting, and detector web tool (Freemium; affiliate link disclosed).
+- [Excalidraw](https://toolsofsaas.com/tool/excalidraw-virtual-whiteboard/): Free, open-source (MIT) virtual whiteboard for hand-drawn diagrams, flowcharts, and wireframes with end-to-end encrypted live collaboration (Freemium via Excalidraw+).
+- [IT-Tools](https://toolsofsaas.com/tool/it-tools-developer-utilities/): Free, open-source (GPL-3.0) client-side suite of 80+ developer and IT utilities including JWT, Base64, hash, UUID, regex, cron, and subnet tools.
 
 ## Legal & Disclosure Policies
 - [Privacy Policy](https://toolsofsaas.com/privacy/)
